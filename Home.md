@@ -10,7 +10,7 @@
   * 공통된 기능을 하는 함수(메모리 해제 등)를 인터페이스 형식으로 묶었다.  
   * 변화된 클래스 구조에 대한 다이어그램을 제작하였다.  
 
-* **7주차**  
+* **[7주차](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/7%EC%A3%BC%EC%B0%A8_%EA%B3%BC%EC%A0%9C)**  
   * `Render()` 함수를 오브젝트마다 일일이 호출하지 말고, 한데 묶어서 한번에 호출할 수 있게 하였다.
     * 단 `IRenderer`는 사용하지 않음. 렌더링 할 객체는 이미 `RenderableObject`로 분류되어 있기 때문에 할 필요를 느끼지 못하였다.
   * 아무 일도 안 하는 `Non-RenderableObject`가 고유의 로직을 수행할 수 있도록 `Update()`를 추가하여 사용하게 하였다.  

@@ -4,7 +4,7 @@
 
 
 > ## 과제
-* **6주차**
+* **[6주차](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/6%EC%A3%BC%EC%B0%A8_%EA%B3%BC%EC%A0%9C)**
   * 이전에 작성한 코드에서 Object 클래스를 `RenderableObject`와 `Non-RenderableObject`로 구체화하였다.  
   * 위 클래스를 상속받는 객체들(Cube, Sphere 또는 Camera 등)에 대한 클래스를 추가하였다.  
   * 공통된 기능을 하는 함수(메모리 해제 등)를 인터페이스 형식으로 묶었다.  

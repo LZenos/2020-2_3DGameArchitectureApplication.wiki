@@ -37,4 +37,4 @@
     * 현재는 간단하게 좌우로의 이동만을 구현함  
   * 다수의 모델 추가  
     * 화면 구성을 위한 모델과 텍스처를 추가함  
-    * 용량이 비교적 큰 관계로 여기에 업로드함. 압축 파일의 Models, Textures 폴더는 프로젝트 파일과 같은 곳에 위치함  
+    * 용량이 비교적 큰 관계로 [여기에](https://drive.google.com/file/d/1_rlioA1Bk7MxDNdOp1J1rouu_jHe7Pg2/view?usp=sharing) 업로드함. 압축 파일의 Models, Textures 폴더는 프로젝트 파일과 같은 곳에 위치함  

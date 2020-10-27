@@ -17,5 +17,5 @@
     * `Update()` 함수 또한 일일이 호출하지 않고, 한데 묶어서 한번에 호출할 수 있게 하였다. 다만 이는 렌더러에서 할 일은 아니라고 판단되므로 추후 수정 가능...
     * 시각적으로 보여주기 위해 `Update()`를 통해 객체의 위치를 콘솔 창에 표시하고, 카메라의 좌표를 이동시켰다.
 
-* **중간고사**
+* **[중간고사](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/Middle_Test)**
   * 제작 중

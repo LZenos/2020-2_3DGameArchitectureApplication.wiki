@@ -5,17 +5,36 @@
 
 > ## 과제
 * **[6주차](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/6%EC%A3%BC%EC%B0%A8_%EA%B3%BC%EC%A0%9C)**
-  * 이전에 작성한 코드에서 Object 클래스를 `RenderableObject`와 `Non-RenderableObject`로 구체화하였다.  
-  * 위 클래스를 상속받는 객체들(Cube, Sphere 또는 Camera 등)에 대한 클래스를 추가하였다.  
-  * 공통된 기능을 하는 함수(메모리 해제 등)를 인터페이스 형식으로 묶었다.  
-  * 변화된 클래스 구조에 대한 다이어그램을 제작하였다.  
+  * 이전에 작성한 코드에서 Object 클래스를 `RenderableObject`와 `Non-RenderableObject`로 구체화  
+  * 위 클래스를 상속받는 객체들(Cube, Sphere 또는 Camera 등)에 대한 클래스를 추가  
+  * 공통된 기능을 하는 함수(메모리 해제 등)를 인터페이스 형식으로 묶음  
+  * 변화된 클래스 구조에 대한 다이어그램을 제작  
 
 * **[7주차](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/7%EC%A3%BC%EC%B0%A8_%EA%B3%BC%EC%A0%9C)**  
-  * `Render()` 함수를 오브젝트마다 일일이 호출하지 말고, 한데 묶어서 한번에 호출할 수 있게 하였다.
-    * 단 `IRenderer`는 사용하지 않음. 렌더링 할 객체는 이미 `RenderableObject`로 분류되어 있기 때문에 할 필요를 느끼지 못하였다.
-  * 아무 일도 안 하는 `Non-RenderableObject`가 고유의 로직을 수행할 수 있도록 `Update()`를 추가하여 사용하게 하였다.  
-    * `Update()` 함수 또한 일일이 호출하지 않고, 한데 묶어서 한번에 호출할 수 있게 하였다. 다만 이는 렌더러에서 할 일은 아니라고 판단되므로 추후 수정 가능...
-    * 시각적으로 보여주기 위해 `Update()`를 통해 객체의 위치를 콘솔 창에 표시하고, 카메라의 좌표를 이동시켰다.
+  * `Render()` 함수를 오브젝트마다 일일이 호출하지 말고, 한데 묶어서 한번에 호출할 수 있게 함  
+    * 단 `IRenderer`는 사용하지 않음. 렌더링 할 객체는 이미 `RenderableObject`로 분류되어 있기 때문에 할 필요를 느끼지 못함
+  * 아무 일도 안 하는 `Non-RenderableObject`가 고유의 로직을 수행할 수 있도록 `Update()`를 추가하여 사용  
+    * `Update()` 함수 또한 일일이 호출하지 않고, 한데 묶어서 한번에 호출할 수 있게 함. 다만 이는 렌더러에서 할 일은 아니라고 판단되므로 추후 수정 가능...
+    * 시각적으로 보여주기 위해 `Update()`를 통해 객체의 위치를 콘솔 창에 표시하고, 카메라의 좌표를 이동시킴
 
-* **[중간고사](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/Middle_Test)**
-  * 제작 중
+* **[중간고사](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/Middle_Test)**  
+  * `Object`의 기능을 강화함  
+    * 기존의 위치 이동 외에, 객체의 회전과 크기 변경을 구현  
+    * `Object`끼리의 상속 구현. 한 `Object`가 다른 `Object`의 위치와 회전에 종속됨. 한 계층까지만 유효함  
+    * 회전과 상속을 구현함에 따라 `Renderer`의 `Draw()` 함수 부분에서 다수의 행렬 및 빛 관련 코드에 시간을..과하게...쏟음  
+  * 빛을 `Object`화 함  
+    * 다른 `Object`와 마찬가지로 빛을 생성하고 활용 가능. 상기한 상속도 가능  
+    * 아직 다수의 빛 렌더링이나 빛의 종류, 빛의 성질 수정은 구현되지 않음  
+  * 대부분의 `Update` 기능을 제거  
+    * 단순히 최적화 문제로... 이전에는 `RenderableObject`와 `Non-RenderableObject`가 각자 자신의 좌표를 콘솔 창에 계속 띄웠으나, 이로 인한 프레임 드랍이 심해 제거함  
+    * 계속 회전해야 하는 `Sphere`에만 `Update` 구현(임시로 구현)  
+  * `InputManager` 구현  
+    * 입력을 처리하는 관리자를 추가함  
+    * 현재는 좌, 우 입력만 받으므로 해당 입력만 구현됨  
+    * 키를 눌렀을 때, 누르는 중, 뗐을 때의 호출 함수를 구현했으나, 키 입력 종류가 많아질 경우 코드가 길어질 것이므로 구조를 개선할 예정..  
+  * `PlayerController` 추가  
+    * 상기한 `InputManager`를 이용하여, 캐릭터로 등록한 `Object`의 조종을 담당함  
+    * 현재는 간단하게 좌우로의 이동만을 구현함  
+  * 다수의 모델 추가  
+    * 화면 구성을 위한 모델과 텍스처를 추가함  
+    * 용량이 비교적 큰 관계로 여기에 업로드함. 압축 파일의 Models, Textures 폴더는 프로젝트 파일과 같은 곳에 위치함  

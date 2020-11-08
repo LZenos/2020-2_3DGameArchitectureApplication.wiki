@@ -12,10 +12,10 @@
 
 * **[7주차](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/7%EC%A3%BC%EC%B0%A8_%EA%B3%BC%EC%A0%9C)**  
   * `Render()` 함수를 오브젝트마다 일일이 호출하지 말고, 한데 묶어서 한번에 호출할 수 있게 함  
-    * 단 `IRenderer`는 사용하지 않음. 렌더링 할 객체는 이미 `RenderableObject`로 분류되어 있기 때문에 할 필요를 느끼지 못함
+    * 단 `IRenderer`는 사용하지 않음. 렌더링 할 객체는 이미 `RenderableObject`로 분류되어 있기 때문에 할 필요를 느끼지 못함  
   * 아무 일도 안 하는 `Non-RenderableObject`가 고유의 로직을 수행할 수 있도록 `Update()`를 추가하여 사용  
-    * `Update()` 함수 또한 일일이 호출하지 않고, 한데 묶어서 한번에 호출할 수 있게 함. 다만 이는 렌더러에서 할 일은 아니라고 판단되므로 추후 수정 가능...
-    * 시각적으로 보여주기 위해 `Update()`를 통해 객체의 위치를 콘솔 창에 표시하고, 카메라의 좌표를 이동시킴
+    * `Update()` 함수 또한 일일이 호출하지 않고, 한데 묶어서 한번에 호출할 수 있게 함. 다만 이는 렌더러에서 할 일은 아니라고 판단되므로 추후 수정 가능...  
+    * 시각적으로 보여주기 위해 `Update()`를 통해 객체의 위치를 콘솔 창에 표시하고, 카메라의 좌표를 이동시킴  
 
 * **[중간고사](https://github.com/LZenos/2020-2_3DGameArchitectureApplication/releases/tag/Middle_Test)**  
   * `Object`의 기능을 강화함  
